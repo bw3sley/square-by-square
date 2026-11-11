@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+	--font-sans: "Inter", system-ui, sans-serif;
+	--font-display: "Bricolage Grotesque", "Inter", sans-serif;
+	--font-hand: "Caveat", cursive;
+
+	--color-paper: #f6f1e7;
+	--color-card: #ffffff;
+	--color-cream: #fffdf8;
+	--color-ink: #17201c;
+	--color-muted: #62695f;
+	--color-line: #e6decf;
+	--color-forest: #0e3b2e;
+	--color-forest-deep: #09271f;
+	--color-mint: #bfe3cf;
+	--color-mint-soft: #dcf0e3;
+	--color-mint-line: #b5dcc4;
+	--color-leaf: #1c7a57;
+	--color-sun: #f6c445;
+	--color-sun-deep: #edb52a;
+	--color-honey: #e3b23c;
+	--color-butter: #ffe9a8;
+	--color-amber-ink: #6b4700;
+	--color-danger: #a3301c;
+}
+
+@layer base {
+	body {
+		@apply m-0 bg-paper font-sans text-ink antialiased;
+	}
+}
+
+@utility paper-dots {
+	background-image: radial-gradient(
+		rgba(14, 59, 46, 0.13) 1.2px,
+		transparent 1.2px
+	);
+	background-size: 22px 22px;
+}
+
+@layer components {
+	.cell-ring path {
+		fill: none;
+		stroke: var(--color-leaf);
+		stroke-width: 3.2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-dasharray: 1;
+		stroke-dashoffset: 1;
+		vector-effect: non-scaling-stroke;
+		opacity: 0;
+	}
+
+	.cell-done .cell-ring path {
+		opacity: 1;
+		stroke-dashoffset: 0;
+		animation: draw 0.55s cubic-bezier(0.65, 0, 0.35, 1) both;
+	}
+
+	.cell-done .cell-num {
+		animation: pop 0.45s ease-out both;
+	}
+
+	.cell-pick {
+		animation: bob 1.2s ease-in-out infinite;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.cell-done .cell-ring path,
+		.cell-done .cell-num,
+		.cell-pick {
+			animation: none;
+		}
+	}
+}
+
+@keyframes draw {
+	from {
+		stroke-dashoffset: 1;
+	}
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+
+@keyframes pop {
+	0% {
+		transform: scale(1);
+	}
+	40% {
+		transform: scale(1.25);
+	}
+	100% {
+		transform: scale(1);
+	}
+}
+
+@keyframes bob {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(-3px);
+	}
+}
