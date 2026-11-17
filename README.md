@@ -1,25 +1,50 @@
-# Savings Challenge Board
+# Square by Square
 
-![Cover](./assets/cover.png)
+<a href="https://github.com/bw3sley/square-by-square/blob/main/LICENSE.md">
+    <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License"/>
+</a>
 
-## Idea
+</br>
 
-Square by Square turns a savings goal into a board of small deposits. Each numbered square represents that amount to save. Mark the squares as you go and see how much you have put aside.
+![Preview Screen](./src/assets/cover.png)
 
-## Main experience
+## 💻 About this project
 
-- Set a savings goal and give it a name
-- Mark deposits on the board and track the amount saved
-- Pick an open square at random when you need a starting point
-- See progress milestones and a suggested weekly pace
-- Edit the goal or clear the board; progress is saved in your browser
+Square by Square turns a savings goal into a board of small deposits. Pick a goal and the app draws a grid of numbered squares, starting at 1 and going up by 1, that add up to it. Every time you put money aside, tap the square with that amount and watch the board fill up.
 
-## Tech
+Can't decide what to save today? Let the board pick an open square for you. Milestones, the amount left and a suggested weekly pace keep you on track. Progress is saved in your browser's local storage, so it does not sync between devices.
 
-- HTML
-- JavaScript
-- Design prototype runtime with local React files
+I'll be happy if you could send me any feedback about the project, code, structure or anything that you can report that could make me better as a developer!
 
-## Notes
+And you can use this project as you wish!
 
-This repository is a front-end prototype. Open `index.html` through a static web server, or deploy the folder to any static host. No build step is needed. Progress is stored in the browser's local storage, so it does not sync between devices.
+## :octocat: Cloning repo
+
+```bash
+$ git clone https://github.com/bw3sley/square-by-square.git
+
+$ cd square-by-square
+
+$ npm install
+
+$ npm run dev
+```
+
+## 🚀 Built with
+
+This project was built with:
+
+- React 19 and TypeScript
+- Vite
+- Tailwind CSS v4
+- Zustand
+- Lucide React
+- oxlint and oxfmt
+
+## 📩 Reach me out
+
+You can reach me at bw3sley@gmail.com or connect with me at [LinkedIn](https://www.linkedin.com/in/bw3sley)
+
+## 📝 License
+
+This project is licensed under the MIT License - see the [LICENSE.md](./LICENSE.md) file for details.
